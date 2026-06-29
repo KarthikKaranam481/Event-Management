@@ -1,0 +1,50 @@
+<section style="max-width: 1400px; margin: 0 auto; padding: 2rem 0 6rem;">
+  <div class="section-header">
+    <span class="section-subtitle">CLIENT ENDORSEMENTS</span>
+    <h1 class="section-title">Words of Admiration</h1>
+  </div>
+
+  <!-- Testimonials Swiper Slider (Without Autoplay) -->
+  <div class="swiper testimonials-slider-container" style="width: 100%; padding: 2rem 0 4rem;">
+    <div class="swiper-wrapper">
+      <!-- Injected dynamically via controllers.js -->
+    </div>
+  </div>
+
+  <!-- Review Submission Form Grid -->
+  <div class="review-submit-grid" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: flex-start; margin-top: 4rem;">
+    <div>
+      <span class="section-subtitle">SHARE YOUR EXPERIENCE</span>
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; margin-bottom: 1.5rem;">Leave a Review</h2>
+      <p style="color: var(--text-secondary); line-height: 1.8;">Were you a guest or host at a FRESCOR curated event? We welcome your feedback to continually elevate our standard of excellence.</p>
+    </div>
+
+    <div class="glass-card">
+      <form id="add-review-form">
+        <div class="form-group">
+          <label for="form-name">Your Full Name</label>
+          <input type="text" name="name" id="form-name" placeholder="E.g. Victoria Sterling" required class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label>Rating</label>
+          <input type="hidden" name="rating" id="form-rating" value="5">
+          <div class="rating-select-container" style="display: flex; gap: 0.8rem; font-size: 1.8rem; color: var(--text-muted); cursor: pointer; margin-bottom: 1rem;">
+            <i class="fa-solid fa-star rating-star active" data-value="1"></i>
+            <i class="fa-solid fa-star rating-star active" data-value="2"></i>
+            <i class="fa-solid fa-star rating-star active" data-value="3"></i>
+            <i class="fa-solid fa-star rating-star active" data-value="4"></i>
+            <i class="fa-solid fa-star rating-star active" data-value="5"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-review">Your Experience / Review</label>
+          <textarea name="review" id="form-review" placeholder="Describe the atmosphere, coordination, and execution..." required class="form-textarea"></textarea>
+        </div>
+
+        <button type="submit" class="glow-btn" style="width: 100%;"><span>Submit Review</span></button>
+      </form>
+    </div>
+  </div>
+</section>

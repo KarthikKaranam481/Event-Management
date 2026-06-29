@@ -1,0 +1,50 @@
+<div class="auth-page-container">
+  <div class="auth-card glass-card">
+    <div class="auth-header" style="text-align: center; margin-bottom: 2.5rem;">
+      <span class="section-subtitle">INSCRIPTION</span>
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">Join FRESCOR</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">Register to access direct planning boards and booking confirmations.</p>
+    </div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" placeholder="E.g. Alexander Vance" required class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@domain.com" required class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-phone">Phone Number</label>
+        <input type="tel" id="reg-phone" placeholder="E.g. +1 (555) 902-1234" required class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-role">Account Type</label>
+        <select id="reg-role" required class="form-select">
+          <option value="user" selected>Client (Book events)</option>
+          <option value="organizer">Event Organizer (Showcase & manage events)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" placeholder="At least 6 characters" required class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-confirm-password">Confirm Password</label>
+        <input type="password" id="reg-confirm-password" placeholder="Re-enter password" required class="form-input">
+      </div>
+
+      <button type="submit" class="glow-btn" style="width: 100%; margin-top: 1.5rem;"><span>Create Account</span></button>
+    </form>
+
+    <div class="auth-footer-text" style="text-align: center; font-size: 0.9rem; color: var(--text-secondary); margin-top: 2rem;">
+      <p>Already have an account? <a href="/login" data-link style="color: var(--accent); font-weight: 600;">Login Here</a></p>
+    </div>
+  </div>
+</div>

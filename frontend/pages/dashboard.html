@@ -1,0 +1,86 @@
+<section id="user-dashboard">
+  <div class="section-header">
+    <span class="section-subtitle">CLIENT PORTAL</span>
+    <h1 class="section-title">My Account</h1>
+  </div>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Menu -->
+    <div class="dashboard-sidebar">
+      <div class="dash-profile-summary glass-card" style="text-align: center; padding-bottom: 2rem; border-bottom: 1px solid var(--surface-border); margin-bottom: 1.5rem;">
+        <div class="avatar" style="width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-size: 2.5rem; display: flex; justify-content: center; align-items: center; margin: 0 auto 1.2rem; font-family: 'Outfit', sans-serif; font-weight: 800; border: 2px solid var(--surface-border);">U</div>
+        <h3 id="dash-user-name" style="font-family: 'Outfit', sans-serif; font-size: 1.3rem;">Loading Profile...</h3>
+        <p id="dash-user-email" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+      </div>
+
+      <button class="dash-menu-btn active" data-view="dash-bookings">
+        <i class="fa-solid fa-receipt"></i> My Bookings
+      </button>
+      <button class="dash-menu-btn" data-view="dash-profile">
+        <i class="fa-solid fa-sliders"></i> Profile Settings
+      </button>
+      <button class="dash-menu-btn" data-view="dash-notifications">
+        <i class="fa-regular fa-bell"></i> Notifications
+      </button>
+      <button id="dash-logout-btn" class="dash-menu-btn" style="border-color: rgba(239, 68, 68, 0.2); color: hsl(0, 85%, 65%);">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+
+    <!-- Main View Workspace -->
+    <div class="dashboard-main">
+      
+      <!-- TAB 1: Bookings list -->
+      <div id="dash-bookings" class="dash-view-content active">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 2rem;">My Booked Events</h2>
+          <div id="bookings-list-container" class="bookings-grid" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Injected dynamically via controllers.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Profile Settings form -->
+      <div id="dash-profile" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 2rem;">Update Profile Settings</h2>
+          <form id="dash-profile-form">
+            <div class="form-group">
+              <label for="profile-name">Full Name</label>
+              <input type="text" id="profile-name" required class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="profile-phone">Phone Number</label>
+              <input type="tel" id="profile-phone" required class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="profile-password">Change Password (Leave blank to keep current)</label>
+              <input type="password" id="profile-password" placeholder="••••••••" class="form-input">
+            </div>
+
+            <button type="submit" class="glow-btn" style="margin-top: 1rem;"><span>Save Settings</span></button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: Notifications -->
+      <div id="dash-notifications" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 2rem;">My Notifications</h2>
+          <ul style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <li class="glass-card" style="padding: 1.5rem; display: flex; gap: 1.5rem; align-items: center;">
+              <div class="info-icon" style="color: var(--gold); width: 50px; height: 50px; border-radius: 12px; background: rgba(234,179,8,0.15); display: flex; justify-content: center; align-items: center; font-size: 1.2rem;"><i class="fa-solid fa-gift"></i></div>
+              <div>
+                <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 0.2rem;">Welcome to FRESCOR!</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Your luxury client profile has been activated. Explore custom packages and schedule direct consultations.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

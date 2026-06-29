@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRESCOR | Premium Event Management Platform</title>
+  <meta name="description" content="FRESCOR is a premium luxury event management platform specializing in weddings, corporate galas, festivals, and high-end celebrations.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-ring"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="logo-text loader-logo">FRE<span class="logo-s">S</span>COR</div>
+      <div class="loader-bar-container">
+        <div class="loader-bar"></div>
+      </div>
+      <p class="loader-text">Designing Extraordinary Experiences...</p>
+    </div>
+  </div>
+
+  <!-- Aurora Gradients Background -->
+  <div class="aurora-bg">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Persistent Header -->
+  <header id="main-header">
+    <div class="header-container">
+      <a href="/" class="logo" data-link>
+        <span class="logo-text">FRE<span class="logo-s">S</span>COR</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link active" data-link>Home</a></li>
+          <li><a href="/about" class="nav-link" data-link>About</a></li>
+          <li><a href="/services" class="nav-link" data-link>Services</a></li>
+          <li><a href="/events" class="nav-link" data-link>Events</a></li>
+          <li><a href="/gallery" class="nav-link" data-link>Gallery</a></li>
+          <li><a href="/packages" class="nav-link" data-link>Packages</a></li>
+          <li><a href="/testimonials" class="nav-link" data-link>Reviews</a></li>
+          <li><a href="/blog" class="nav-link" data-link>Blog</a></li>
+          <li><a href="/contact" class="nav-link" data-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="header-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        
+        <!-- Auth Button / Dashboard Link -->
+        <a href="/login" id="auth-nav-btn" class="glow-btn magnetic-btn" data-link>
+          <span>Login</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-toggle" class="header-btn" title="Open Menu" aria-label="Open Menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Side Menu Overlay -->
+  <div id="mobile-nav-overlay">
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-header">
+        <span class="logo-text">FRE<span class="logo-s">S</span>COR</span>
+        <button id="mobile-close" class="header-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="/" class="mobile-nav-link" data-link>Home</a></li>
+        <li><a href="/about" class="mobile-nav-link" data-link>About</a></li>
+        <li><a href="/services" class="mobile-nav-link" data-link>Services</a></li>
+        <li><a href="/events" class="mobile-nav-link" data-link>Events</a></li>
+        <li><a href="/gallery" class="mobile-nav-link" data-link>Gallery</a></li>
+        <li><a href="/packages" class="mobile-nav-link" data-link>Packages</a></li>
+        <li><a href="/testimonials" class="mobile-nav-link" data-link>Reviews</a></li>
+        <li><a href="/blog" class="mobile-nav-link" data-link>Blog</a></li>
+        <li><a href="/contact" class="mobile-nav-link" data-link>Contact</a></li>
+        <li><a href="/login" id="mobile-auth-link" class="mobile-nav-link" data-link>Login / Register</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main Content Container for SPA Views -->
+  <main id="main-content"></main>
+
+  <!-- Persistent Footer -->
+  <footer id="main-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">FRE<span class="logo-s">S</span>COR</span>
+        <p class="brand-tagline">We curate extraordinary moments that live forever. Premium luxury planning for birthdays, corporate affairs, concerts, and elegant destination weddings.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://youtube.com" target="_blank" class="social-icon" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="/" data-link><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+          <li><a href="/about" data-link><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+          <li><a href="/services" data-link><i class="fa-solid fa-chevron-right"></i> Services</a></li>
+          <li><a href="/events" data-link><i class="fa-solid fa-chevron-right"></i> Events Portfolio</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="/packages" data-link><i class="fa-solid fa-chevron-right"></i> Our Packages</a></li>
+          <li><a href="/testimonials" data-link><i class="fa-solid fa-chevron-right"></i> Client Reviews</a></li>
+          <li><a href="/blog" data-link><i class="fa-solid fa-chevron-right"></i> Fresh Blogs</a></li>
+          <li><a href="/contact" data-link><i class="fa-solid fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h3>Join The Club</h3>
+        <p>Subscribe to receive exclusive invitations and planning trend updates.</p>
+        <form id="newsletter-form" class="footer-form">
+          <input type="email" placeholder="Your Email Address" required class="form-input">
+          <button type="submit" class="submit-btn" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div id="newsletter-msg" class="newsletter-success"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FRESCOR. All Rights Reserved. Crafted for Exquisite Lifestyles.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Widget -->
+  <a href="https://wa.me/1234567890?text=Hello%20Frescor!%20I%20would%20like%20to%20inquire%20about%20booking%20an%20event." target="_blank" id="whatsapp-widget" title="Chat with Us" aria-label="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- CDN scripts -->
+  <!-- GSAP & Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Swiper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <!-- Chart.js for Admin Analytics charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Router and Controllers loader -->
+  <script src="/assets/js/controllers.js"></script>
+  <script src="/assets/js/router.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

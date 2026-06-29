@@ -1,0 +1,83 @@
+<section style="max-width: 1400px; margin: 0 auto; padding: 2rem 0 6rem;">
+  <div class="section-header">
+    <span class="section-subtitle">INITIATE CONSULTATION</span>
+    <h1 class="section-title">Connect With Our Producers</h1>
+  </div>
+
+  <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: flex-start;">
+    
+    <div class="contact-info-cards" style="display: flex; flex-direction: column; gap: 2rem;">
+      <div class="info-card glass-card" style="display: flex; gap: 1.5rem; align-items: center;">
+        <div class="info-icon" style="width: 50px; height: 50px; border-radius: 12px; background: rgba(139,92,246,0.2); color: var(--primary); display: flex; justify-content: center; align-items: center; font-size: 1.5rem;"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; margin-bottom: 0.2rem;">Headquarters</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">750 Fifth Avenue, Suite 4200, New York, NY 10019</p>
+        </div>
+      </div>
+
+      <div class="info-card glass-card" style="display: flex; gap: 1.5rem; align-items: center;">
+        <div class="info-icon" style="width: 50px; height: 50px; border-radius: 12px; background: rgba(236,72,153,0.2); color: var(--accent); display: flex; justify-content: center; align-items: center; font-size: 1.5rem;"><i class="fa-solid fa-envelope"></i></div>
+        <div>
+          <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; margin-bottom: 0.2rem;">Direct Inquiries</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">concierge@frescor-events.com</p>
+        </div>
+      </div>
+
+      <div class="info-card glass-card" style="display: flex; gap: 1.5rem; align-items: center;">
+        <div class="info-icon" style="width: 50px; height: 50px; border-radius: 12px; background: rgba(234,179,8,0.2); color: var(--gold); display: flex; justify-content: center; align-items: center; font-size: 1.5rem;"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; margin-bottom: 0.2rem;">Concierge Line</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">+1 (800) 902-1234 (24/7 VIP Line)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Booking Form -->
+    <div class="glass-card">
+      <form id="contact-form">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label for="contact-event-type">Event Category</label>
+            <select id="contact-event-type" class="form-select" required>
+              <option value="Wedding">Destination Wedding</option>
+              <option value="Birthday">Milestone Birthday</option>
+              <option value="Corporate">Corporate Gala</option>
+              <option value="Cultural">Cultural Festival</option>
+              <option value="Entertainment">Private Concert</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-venue">Proposed Venue / Destination</label>
+            <input type="text" id="contact-venue" placeholder="E.g. Amalfi Coast, Italy" required class="form-input">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label for="contact-date">Target Date</label>
+            <input type="date" id="contact-date" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-guests">Estimated Guests</label>
+            <input type="number" id="contact-guests" placeholder="150" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-budget">Budget Allocation ($)</label>
+            <input type="number" id="contact-budget" placeholder="25000" required class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Specific Vision & Requirements</label>
+          <textarea id="contact-message" placeholder="Share any specific design themes, celebrity performance requests, or dietary preferences..." class="form-textarea"></textarea>
+        </div>
+
+        <button type="submit" class="glow-btn" style="width: 100%;"><span>Book Consultation</span></button>
+      </form>
+    </div>
+
+  </div>
+</section>

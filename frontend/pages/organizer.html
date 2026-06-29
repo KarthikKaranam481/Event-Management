@@ -1,0 +1,154 @@
+<section id="organizer-dashboard">
+  <div class="section-header">
+    <span class="section-subtitle">ORGANIZER COMMAND CENTER</span>
+    <h1 class="section-title">Organizer Board</h1>
+  </div>
+
+  <div class="admin-dashboard-container">
+    <div class="admin-sidebar">
+      <div class="dash-profile-summary glass-card" style="border-bottom: 1px solid var(--surface-border); margin-bottom: 1rem; padding-bottom: 1rem; text-align: center;">
+        <div class="avatar" id="org-avatar" style="width: 70px; height: 70px; font-size: 2rem; margin: 0 auto 0.5rem; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; display: flex; justify-content: center; align-items: center; font-family: 'Outfit', sans-serif; font-weight: 800;">O</div>
+        <h3 id="org-user-name" style="font-size: 1.1rem; font-family: 'Outfit', sans-serif;">Organizer Account</h3>
+        <p id="org-user-email" style="font-size: 0.8rem; color: var(--text-muted);"></p>
+      </div>
+
+      <button class="dash-menu-btn active" data-view="org-events">
+        <i class="fa-solid fa-guitar"></i> My Showcase Events
+      </button>
+      <button class="dash-menu-btn" data-view="org-bookings">
+        <i class="fa-solid fa-calendar-check"></i> Booking Requests
+      </button>
+      <button class="dash-menu-btn" data-view="org-profile">
+        <i class="fa-solid fa-sliders"></i> Profile Settings
+      </button>
+      <button id="org-logout-btn" class="dash-menu-btn" style="border-color: rgba(239, 68, 68, 0.2); color: hsl(0, 85%, 65%);">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+
+    <div class="admin-main">
+      <!-- TAB 1: Showcase Events -->
+      <div id="org-events" class="dash-view-content active">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem;">My Showcase Events</h3>
+            <button class="glow-btn magnetic-btn" onclick="showAddEventModalOrg()">
+              <span>Create Event</span>
+            </button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Preview</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Starting Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="org-events-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Booking Requests -->
+      <div id="org-bookings" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem;">Booking Requests</h3>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Client</th>
+                  <th>Event Category</th>
+                  <th>Proposed Date</th>
+                  <th>Budget</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="org-bookings-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Profile Settings -->
+      <div id="org-profile" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 2rem;">Update Profile Settings</h2>
+          <form id="org-profile-form">
+            <div class="form-group">
+              <label for="org-profile-name">Full Name</label>
+              <input type="text" id="org-profile-name" required class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="org-profile-phone">Phone Number</label>
+              <input type="tel" id="org-profile-phone" required class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="org-profile-password">Change Password (Leave blank to keep current)</label>
+              <input type="password" id="org-profile-password" placeholder="••••••••" class="form-input">
+            </div>
+
+            <button type="submit" class="glow-btn" style="margin-top: 1rem;"><span>Save Settings</span></button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Create Event Modal for Organizers -->
+  <div id="org-modal-event" class="admin-modal">
+    <div class="admin-modal-content glass-card">
+      <div class="modal-header-row">
+        <h3>Create Showcase Event</h3>
+        <button class="header-btn" onclick="closeEventModalOrg()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="org-add-event-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Event Title</label>
+          <input type="text" name="title" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" required class="form-select">
+            <option value="Wedding">Wedding</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Festival">Festival</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Starting Price ($)</label>
+          <input type="number" name="price" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" required class="form-textarea"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Preview Image</label>
+          <input type="file" name="image" accept="image/*" required>
+        </div>
+        <div class="form-group">
+          <label>Preview Video (Optional)</label>
+          <input type="file" name="video" accept="video/*">
+        </div>
+        <button type="submit" class="glow-btn" style="width:100%;"><span>Save Event</span></button>
+      </form>
+    </div>
+  </div>
+</section>

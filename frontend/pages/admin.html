@@ -1,0 +1,315 @@
+<section id="admin-dashboard">
+  <div class="section-header">
+    <span class="section-subtitle">ADMINISTRATION COMMAND CENTER</span>
+    <h1 class="section-title">Backoffice Control</h1>
+  </div>
+
+  <div class="admin-dashboard-container">
+    <div class="admin-sidebar">
+      <button class="dash-menu-btn active" data-view="admin-overview">
+        <i class="fa-solid fa-chart-line"></i> Overview
+      </button>
+      <button class="dash-menu-btn" data-view="admin-bookings">
+        <i class="fa-solid fa-calendar-check"></i> Bookings
+      </button>
+      <button class="dash-menu-btn" data-view="admin-users">
+        <i class="fa-solid fa-user-group"></i> Manage Users
+      </button>
+      <button class="dash-menu-btn" data-view="admin-testimonials">
+        <i class="fa-solid fa-star-half-stroke"></i> Reviews Moderation
+      </button>
+      <button class="dash-menu-btn" data-view="admin-gallery">
+        <i class="fa-regular fa-image"></i> Gallery Portfolio
+      </button>
+      <button class="dash-menu-btn" data-view="admin-blogs">
+        <i class="fa-solid fa-pen-nib"></i> Manage Blogs
+      </button>
+      <button id="admin-logout-btn" class="dash-menu-btn" style="border-color: rgba(239, 68, 68, 0.2); color: hsl(0, 85%, 65%);">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+
+    <div class="admin-main">
+      <!-- TAB 1: Overview Analytics -->
+      <div id="admin-overview" class="dash-view-content active">
+        <div class="admin-stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon blue"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-card-details">
+              <span>Total Users</span>
+              <h3 id="stat-total-users">0</h3>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon purple"><i class="fa-solid fa-guitar"></i></div>
+            <div class="stat-card-details">
+              <span>Total Events</span>
+              <h3 id="stat-total-events">0</h3>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon pink"><i class="fa-solid fa-receipt"></i></div>
+            <div class="stat-card-details">
+              <span>Bookings count</span>
+              <h3 id="stat-total-bookings">0</h3>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon gold"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <div class="stat-card-details">
+              <span>Revenue</span>
+              <h3 id="stat-revenue">$0</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card glass-card">
+            <h4 style="font-family: 'Outfit', sans-serif; margin-bottom: 1.5rem;">Monthly Bookings Density</h4>
+            <div class="chart-container">
+              <canvas id="chart-bookings"></canvas>
+            </div>
+          </div>
+          <div class="chart-card glass-card">
+            <h4 style="font-family: 'Outfit', sans-serif; margin-bottom: 1.5rem;">Revenue Scaling</h4>
+            <div class="chart-container">
+              <canvas id="chart-revenue"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Bookings Management -->
+      <div id="admin-bookings" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem;">Manage Client Bookings</h3>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Client</th>
+                  <th>Event Category</th>
+                  <th>Proposed Date</th>
+                  <th>Budget</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: User management -->
+      <div id="admin-users" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem;">User Base Directory</h3>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Testimonials Moderation -->
+      <div id="admin-testimonials" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem;">Testimonials Queue</h3>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Reviewer</th>
+                  <th>Rating</th>
+                  <th>Review Content</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-testimonials-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Gallery uploads management -->
+      <div id="admin-gallery" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem;">Gallery Showcase</h3>
+            <button class="glow-btn magnetic-btn" onclick="showAddGalleryModal()">
+              <span>Upload Photo</span>
+            </button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-gallery-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Blog management -->
+      <div id="admin-blogs" class="dash-view-content">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem;">Editorial Blogs</h3>
+            <button class="glow-btn magnetic-btn" onclick="showAddBlogModal()">
+              <span>Add Blog Post</span>
+            </button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th>Published Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-blogs-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CRUD MODALS -->
+  <div id="admin-modal-event" class="admin-modal">
+    <div class="admin-modal-content glass-card">
+      <div class="modal-header-row">
+        <h3>Create Customized Event</h3>
+        <button class="header-btn" onclick="closeEventModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="admin-add-event-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Event Title</label>
+          <input type="text" name="title" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" required class="form-select">
+            <option value="Wedding">Wedding</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Festival">Festival</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Starting Price ($)</label>
+          <input type="number" name="price" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" required class="form-textarea"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Preview Image</label>
+          <input type="file" name="image" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label>Preview Video</label>
+          <input type="file" name="video" accept="video/*">
+        </div>
+        <button type="submit" class="glow-btn" style="width:100%;"><span>Save Event</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-modal-gallery" class="admin-modal">
+    <div class="admin-modal-content glass-card">
+      <div class="modal-header-row">
+        <h3>Upload Showcase Image</h3>
+        <button class="header-btn" onclick="closeGalleryModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="admin-add-gallery-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Image Title</label>
+          <input type="text" name="title" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" required class="form-select">
+            <option value="Wedding">Wedding</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Festival">Festival</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Select Photo</label>
+          <input type="file" name="image" accept="image/*" required>
+        </div>
+        <button type="submit" class="glow-btn" style="width:100%;"><span>Upload Photo</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-modal-blog" class="admin-modal">
+    <div class="admin-modal-content glass-card">
+      <div class="modal-header-row">
+        <h3>Publish Editorial Blog</h3>
+        <button class="header-btn" onclick="closeBlogModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="admin-add-blog-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Blog Title</label>
+          <input type="text" name="title" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Author Name</label>
+          <input type="text" name="author" value="Admin" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Cover Banner Image</label>
+          <input type="file" name="image" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label>Content Text</label>
+          <textarea name="content" required class="form-textarea" style="min-height:220px;"></textarea>
+        </div>
+        <button type="submit" class="glow-btn" style="width:100%;"><span>Publish Post</span></button>
+      </form>
+    </div>
+  </div>
+</section>

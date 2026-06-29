@@ -1,0 +1,77 @@
+<div class="auth-page-container" style="flex-direction: column;">
+  <!-- Amazon-Style Logo Header -->
+  <div class="amazon-logo-container">
+    <span class="logo-text">FRE<span class="logo-s">S</span>COR</span>
+  </div>
+
+  <!-- Error Alert Banner -->
+  <div id="amazon-login-error" class="amazon-error-box">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <span id="amazon-error-message">We cannot find an account with that email address</span>
+  </div>
+
+  <!-- Sign In Card -->
+  <div class="auth-card glass-card amazon-style">
+    <!-- STEP 1: Enter Email -->
+    <div id="login-step-1" class="amazon-step active">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem;">Sign in</h2>
+      
+      <form id="email-verification-form">
+        <div class="form-group">
+          <label for="login-email" style="font-weight: 600;">Email Address</label>
+          <input type="email" id="login-email" placeholder="you@domain.com" required class="form-input" style="padding: 0.8rem 1.2rem;">
+        </div>
+        
+        <button type="submit" class="glow-btn" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">
+          <span>Continue</span>
+        </button>
+      </form>
+
+      <p class="amazon-help-text">
+        By continuing, you agree to FRESCOR's <a href="#">Conditions of Use</a> and <a href="#">Privacy Notice</a>.
+      </p>
+      
+      <div class="amazon-divider-container">
+        <span>New to FRESCOR?</span>
+      </div>
+
+      <a href="/register" class="amazon-btn-secondary" data-link style="text-align: center; text-decoration: none;">
+        Create your FRESCOR account
+      </a>
+    </div>
+
+    <!-- STEP 2: Enter Password -->
+    <div id="login-step-2" class="amazon-step">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem;">Sign in</h2>
+      
+      <!-- Email display with change link -->
+      <div class="amazon-email-display-row">
+        <span id="display-email">you@domain.com</span>
+        <span id="change-email-link" class="amazon-change-link">Change</span>
+      </div>
+
+      <form id="login-password-form">
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <label for="login-password" style="font-weight: 600; margin-bottom: 0;">Password</label>
+            <a href="#" class="amazon-change-link" style="font-size: 0.8rem;">Forgot your password?</a>
+          </div>
+          <input type="password" id="login-password" placeholder="••••••••" required class="form-input" style="padding: 0.8rem 1.2rem;">
+        </div>
+
+        <button type="submit" class="glow-btn" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">
+          <span>Sign in</span>
+        </button>
+
+        <div class="amazon-checkbox-row">
+          <input type="checkbox" id="keep-signed-in">
+          <label for="keep-signed-in" style="cursor: pointer; margin-bottom: 0;">Keep me signed in.</label>
+        </div>
+      </form>
+
+      <p class="amazon-help-text" style="margin-top: 2rem; text-align: center;">
+        Need help? Visit our <a href="/contact" data-link>Support Center</a>
+      </p>
+    </div>
+  </div>
+</div>
